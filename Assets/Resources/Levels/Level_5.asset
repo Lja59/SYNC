@@ -1,0 +1,196 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25272de91cbef8944b4ee7eb304c304f, type: 3}
+  m_Name: Level_5
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  levelName: Level_5
+  levelNumber: 5
+  description: 
+  levelThumbnail: {fileID: 0}
+  parTime: 60
+  difficulty: 1
+  playerSpawnPosition: {x: 3.03, y: 3}
+  goalPosition: {x: 17, y: 7}
+  tilemapData:
+    _tilePositions:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 3, y: 0}
+    - {x: 4, y: 0}
+    - {x: 5, y: 0}
+    - {x: 6, y: 0}
+    - {x: 7, y: 0}
+    - {x: 8, y: 0}
+    - {x: 9, y: 0}
+    - {x: 10, y: 0}
+    - {x: 11, y: 0}
+    - {x: 12, y: 0}
+    - {x: 13, y: 0}
+    - {x: 14, y: 0}
+    - {x: 15, y: 0}
+    - {x: 16, y: 0}
+    - {x: 17, y: 0}
+    - {x: 18, y: 0}
+    - {x: 19, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: 2, y: 1}
+    - {x: 3, y: 1}
+    - {x: 4, y: 1}
+    - {x: 5, y: 1}
+    - {x: 6, y: 1}
+    - {x: 8, y: 1}
+    - {x: 9, y: 1}
+    - {x: 10, y: 1}
+    - {x: 11, y: 1}
+    - {x: 12, y: 1}
+    - {x: 17, y: 1}
+    - {x: 18, y: 1}
+    - {x: 19, y: 1}
+    - {x: 0, y: 2}
+    - {x: 1, y: 2}
+    - {x: 2, y: 2}
+    - {x: 3, y: 2}
+    - {x: 9, y: 2}
+    - {x: 10, y: 2}
+    - {x: 17, y: 2}
+    - {x: 18, y: 2}
+    - {x: 19, y: 2}
+    - {x: 0, y: 3}
+    - {x: 1, y: 3}
+    - {x: 18, y: 3}
+    - {x: 19, y: 3}
+    - {x: 0, y: 4}
+    - {x: 1, y: 4}
+    - {x: 5, y: 4}
+    - {x: 6, y: 4}
+    - {x: 13, y: 4}
+    - {x: 14, y: 4}
+    - {x: 15, y: 4}
+    - {x: 16, y: 4}
+    - {x: 17, y: 4}
+    - {x: 18, y: 4}
+    - {x: 19, y: 4}
+    - {x: 0, y: 5}
+    - {x: 1, y: 5}
+    - {x: 2, y: 5}
+    - {x: 4, y: 5}
+    - {x: 5, y: 5}
+    - {x: 6, y: 5}
+    - {x: 7, y: 5}
+    - {x: 14, y: 5}
+    - {x: 15, y: 5}
+    - {x: 16, y: 5}
+    - {x: 17, y: 5}
+    - {x: 18, y: 5}
+    - {x: 19, y: 5}
+    - {x: 0, y: 6}
+    - {x: 1, y: 6}
+    - {x: 2, y: 6}
+    - {x: 3, y: 6}
+    - {x: 4, y: 6}
+    - {x: 5, y: 6}
+    - {x: 10, y: 6}
+    - {x: 19, y: 6}
+    - {x: 0, y: 7}
+    - {x: 1, y: 7}
+    - {x: 2, y: 7}
+    - {x: 10, y: 7}
+    - {x: 12, y: 7}
+    - {x: 19, y: 7}
+    - {x: 0, y: 8}
+    - {x: 1, y: 8}
+    - {x: 9, y: 8}
+    - {x: 10, y: 8}
+    - {x: 11, y: 8}
+    - {x: 12, y: 8}
+    - {x: 13, y: 8}
+    - {x: 15, y: 8}
+    - {x: 19, y: 8}
+    - {x: 0, y: 9}
+    - {x: 1, y: 9}
+    - {x: 8, y: 9}
+    - {x: 9, y: 9}
+    - {x: 10, y: 9}
+    - {x: 11, y: 9}
+    - {x: 12, y: 9}
+    - {x: 13, y: 9}
+    - {x: 14, y: 9}
+    - {x: 15, y: 9}
+    - {x: 16, y: 9}
+    - {x: 17, y: 9}
+    - {x: 18, y: 9}
+    - {x: 19, y: 9}
+    - {x: 0, y: 10}
+    - {x: 1, y: 10}
+    - {x: 2, y: 10}
+    - {x: 3, y: 10}
+    - {x: 6, y: 10}
+    - {x: 7, y: 10}
+    - {x: 8, y: 10}
+    - {x: 9, y: 10}
+    - {x: 10, y: 10}
+    - {x: 11, y: 10}
+    - {x: 12, y: 10}
+    - {x: 13, y: 10}
+    - {x: 14, y: 10}
+    - {x: 15, y: 10}
+    - {x: 16, y: 10}
+    - {x: 17, y: 10}
+    - {x: 18, y: 10}
+    - {x: 19, y: 10}
+    - {x: 0, y: 11}
+    - {x: 1, y: 11}
+    - {x: 2, y: 11}
+    - {x: 3, y: 11}
+    - {x: 4, y: 11}
+    - {x: 5, y: 11}
+    - {x: 6, y: 11}
+    - {x: 7, y: 11}
+    - {x: 8, y: 11}
+    - {x: 9, y: 11}
+    - {x: 10, y: 11}
+    - {x: 11, y: 11}
+    - {x: 12, y: 11}
+    - {x: 13, y: 11}
+    - {x: 14, y: 11}
+    - {x: 15, y: 11}
+    - {x: 16, y: 11}
+    - {x: 17, y: 11}
+    - {x: 18, y: 11}
+    - {x: 19, y: 11}
+  blocks:
+  - position: {x: 10, y: 3}
+    color: 1
+    activeWhenOn: 1
+  - position: {x: 10, y: 4}
+    color: 1
+    activeWhenOn: 1
+  - position: {x: 10, y: 5}
+    color: 1
+    activeWhenOn: 1
+  switches: []
+  portals:
+  - position: {x: 4, y: 8}
+    linkedPosition: {x: 15, y: 2}
+    color: 1
+    activeWhenOn: 1
+  - position: {x: 15, y: 2}
+    linkedPosition: {x: 4, y: 8}
+    color: 1
+    activeWhenOn: 1
+  levelMin: {x: -20, y: -10}
+  levelMax: {x: 20, y: 10}
+  useCameraBounds: 0
+  cameraMin: {x: -15, y: -5}
+  cameraMax: {x: 15, y: 5}

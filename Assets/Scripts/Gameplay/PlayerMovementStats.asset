@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b47bad542ce1b46ae4e30e881c7bed, type: 3}
+  m_Name: PlayerMovementStats
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementStats
+  GroundLayer:
+    serializedVersion: 2
+    m_Bits: 448
+  MaxSpeed: 10
+  Acceleration: 50
+  Deceleration: 100
+  InputDeadZone: 0.1
+  JumpForce: 15
+  CoyoteTime: 0.15
+  JumpBufferTime: 0.1
+  Gravity: 30
+  FallGravityMultiplier: 1.5
+  MaxFallSpeed: 24
+  GroundingForce: -1.5
