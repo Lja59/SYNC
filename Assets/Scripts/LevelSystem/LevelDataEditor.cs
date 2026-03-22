@@ -3,50 +3,37 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Custom Inspector for <see cref="LevelData"/> assets.
-/// Groups fields into collapsible sections and adds one-click validation.
+/// This code is just to help me in the editor and is not essential to the functioning of the game, so it's wrapped in a UNITY_EDITOR check to avoid including it in builds.
 /// </summary>
 [CustomEditor(typeof(LevelData))]
 public sealed class LevelDataEditor : Editor
 {
-    // ── Serialised properties ─────────────────────────────────────────────────
-
-    // Identity
     private SerializedProperty _propLevelName;
     private SerializedProperty _propLevelNumber;
     private SerializedProperty _propDescription;
 
-    // Metadata
     private SerializedProperty _propThumbnail;
     private SerializedProperty _propParTime;
     private SerializedProperty _propDifficulty;
 
-    // Core positions
     private SerializedProperty _propSpawn;
     private SerializedProperty _propGoal;
 
-    // Tilemap
     private SerializedProperty _propTilemapData;
 
-    // Objects
     private SerializedProperty _propBlocks;
     private SerializedProperty _propSwitches;
     private SerializedProperty _propPortals;
 
-    // Bounds
     private SerializedProperty _propLevelMin;
     private SerializedProperty _propLevelMax;
     private SerializedProperty _propUseCameraBounds;
     private SerializedProperty _propCameraMin;
     private SerializedProperty _propCameraMax;
 
-    // ── Foldout state ─────────────────────────────────────────────────────────
-
     private bool _showTilemap = true;
     private bool _showObjects = true;
     private bool _showBounds;
-
-    // ── Editor lifecycle ──────────────────────────────────────────────────────
 
     private void OnEnable()
     {
@@ -92,8 +79,6 @@ public sealed class LevelDataEditor : Editor
 
         serializedObject.ApplyModifiedProperties();
     }
-
-    // ── Section drawers ───────────────────────────────────────────────────────
 
     private static void DrawHeader(LevelData level)
     {

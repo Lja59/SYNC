@@ -3,8 +3,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Custom Inspector for <see cref="LevelManager"/> that adds quick-load buttons
-/// and a scrollable list of all <see cref="LevelData"/> assets in the project.
+/// This code is just to help me in the editor and is not essential to the functioning of the game, so it's wrapped in a UNITY_EDITOR check to avoid including it in builds.
 /// </summary>
 [CustomEditor(typeof(LevelManager))]
 public sealed class LevelManagerEditor : Editor
@@ -39,9 +38,6 @@ public sealed class LevelManagerEditor : Editor
             EditorGUILayout.HelpBox($"Active level: {manager.CurrentLevel.levelName}", MessageType.Info);
         }
     }
-
-    // ── Private helpers ───────────────────────────────────────────────────────
-
     private void DrawActionButtons(LevelManager manager)
     {
         EditorGUILayout.BeginHorizontal();

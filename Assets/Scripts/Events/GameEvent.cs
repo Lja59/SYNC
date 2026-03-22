@@ -1,23 +1,20 @@
 ﻿using UnityEngine;
 
-// ── Simple lifecycle events ──────────────────────────────────────────────────
-
+// Lifecycle events
 public readonly struct OnStartGame { }
 public readonly struct OnEndGame { }
 public readonly struct OnEnabledPlayerMovement { }
 public readonly struct OnDisabledPlayerMovement { }
 public readonly struct OnAllLevelsCompleted { }
 
-// ── Portal events ────────────────────────────────────────────────────────────
-
+// Portal events
 public readonly struct OnEnterPortal
 {
     public Vector3 Destination { get; }
     public OnEnterPortal(Vector3 destination) => Destination = destination;
 }
 
-// ── OnOff system events ──────────────────────────────────────────────────────
-
+// OnOff system events
 public readonly struct OnOffStateChanged
 {
     public OnOffColor Color { get; }
@@ -30,30 +27,22 @@ public readonly struct OnOffStateChanged
     }
 }
 
-// ── Level lifecycle events ────────────────────────────────────────────────────
-
-/// <summary>Fired when a level is about to start loading.</summary>
+// Level lifecycle events
 public readonly struct OnLoadLevel
 {
     public LevelData Level { get; }
     public OnLoadLevel(LevelData level) => Level = level;
 }
-
-/// <summary>Fired when a level has finished loading and is ready to play.</summary>
 public readonly struct OnLevelLoaded
 {
     public LevelData Level { get; }
     public OnLevelLoaded(LevelData level) => Level = level;
 }
-
-/// <summary>Fired just before the current level is torn down.</summary>
 public readonly struct OnLevelUnloaded
 {
     public LevelData Level { get; }
     public OnLevelUnloaded(LevelData level) => Level = level;
 }
-
-/// <summary>Fired when the player reaches the goal of a level.</summary>
 public readonly struct OnLevelCompleted
 {
     public LevelData Level { get; }
@@ -64,12 +53,4 @@ public readonly struct OnLevelCompleted
         Level = level;
         CompletionTime = completionTime;
     }
-}
-
-public enum OnOffColor
-{
-    Red,
-    Blue,
-    Green,
-    Purple
 }

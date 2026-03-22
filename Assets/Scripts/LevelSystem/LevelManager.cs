@@ -3,14 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-/// <summary>
-/// Responsible for loading and unloading level data into the scene.
-/// It is the single authority on the current level state.
-/// </summary>
 public sealed class LevelManager : MonoBehaviour
 {
-    // ── Inspector ─────────────────────────────────────────────────────────────
-
     [Header("Scene Containers")]
     [SerializeField] private Transform _blocksContainer;
     [SerializeField] private Transform _switchesContainer;
@@ -32,12 +26,7 @@ public sealed class LevelManager : MonoBehaviour
     [SerializeField] private bool _disablePlayerDuringLoad = true;
     [Tooltip("Seconds to wait between unloading the old level and loading the new one.")]
     [SerializeField, Range(0f, 1f)] private float _loadDelay = 0.1f;
-
-    // ── Singleton ─────────────────────────────────────────────────────────────
-
     public static LevelManager Instance { get; private set; }
-
-    // ── Runtime state ─────────────────────────────────────────────────────────
 
     private LevelData _currentLevel;
     private GameObject _currentPlayer;
@@ -45,8 +34,6 @@ public sealed class LevelManager : MonoBehaviour
     private readonly List<GameObject> _spawnedObjects = new();
     private readonly Dictionary<Vector2Int, OnOffPortal> _spawnedPortals = new();
     private bool _isLoading;
-
-    // ── Public API ────────────────────────────────────────────────────────────
 
     public LevelData CurrentLevel => _currentLevel;
     public GameObject CurrentPlayer => _currentPlayer;
@@ -60,7 +47,6 @@ public sealed class LevelManager : MonoBehaviour
     public GameObject PortalPrefab => _portalPrefab;
     public TileBase GroundTile => _groundTile;
 
-    // ── Unity lifecycle ───────────────────────────────────────────────────────
 
     private void Awake()
     {
@@ -72,13 +58,6 @@ public sealed class LevelManager : MonoBehaviour
 
         Instance = this;
     }
-
-    // ── Level loading ─────────────────────────────────────────────────────────
-
-    /// <summary>
-    /// Starts loading <paramref name="levelData"/> asynchronously.
-    /// The previous level is unloaded first.
-    /// </summary>
     public void LoadLevel(LevelData levelData)
     {
         if (_isLoading)
@@ -101,17 +80,11 @@ public sealed class LevelManager : MonoBehaviour
 
         StartCoroutine(LoadLevelCoroutine(levelData));
     }
-
-    /// <summary>Reloads the currently active level from scratch.</summary>
     public void ReloadCurrentLevel()
     {
         if (_currentLevel != null)
             LoadLevel(_currentLevel);
     }
-
-    /// <summary>
-    /// Destroys all objects belonging to the current level and resets internal state.
-    /// </summary>
     public void UnloadCurrentLevel()
     {
         if (_currentLevel != null)
@@ -141,9 +114,6 @@ public sealed class LevelManager : MonoBehaviour
         _groundTilemap?.ClearAllTiles();
         _currentLevel = null;
     }
-
-    // ── Private loading pipeline ──────────────────────────────────────────────
-
     private IEnumerator LoadLevelCoroutine(LevelData levelData)
     {
         _isLoading = true;
@@ -182,13 +152,11 @@ public sealed class LevelManager : MonoBehaviour
     private void LoadTilemap(TilemapData tilemapData)
     {
         if (_groundTilemap == null || tilemapData == null) return;
-
         if (_groundTile == null)
         {
             Debug.LogError("[LevelManager] Ground Tile is not assigned.");
             return;
         }
-
         _groundTilemap.ClearAllTiles();
 
         foreach (Vector2Int pos in tilemapData.TilePositions)
@@ -230,8 +198,6 @@ public sealed class LevelManager : MonoBehaviour
     private void LoadPortals(List<PortalData> portals)
     {
         if (_portalPrefab == null || portals == null) return;
-
-        // First pass: spawn all portals.
         foreach (var data in portals)
         {
             var obj = Instantiate(_portalPrefab, ToWorld(data.position), Quaternion.identity, _portalsContainer);
@@ -244,8 +210,6 @@ public sealed class LevelManager : MonoBehaviour
 
             _spawnedObjects.Add(obj);
         }
-
-        // Second pass: link paired portals.
         foreach (var data in portals)
         {
             if (_spawnedPortals.TryGetValue(data.position, out var portal) &&
@@ -264,7 +228,7 @@ public sealed class LevelManager : MonoBehaviour
             return;
         }
 
-        _currentPlayer = Instantiate(_playerPrefab, new Vector3(spawnPosition.x, spawnPosition.y, 0f), Quaternion.identity);
+        _currentPlayer = Instantiate(_playerPrefab, new(spawnPosition.x, spawnPosition.y, 0f), Quaternion.identity);
     }
 
     private void SpawnGoal(Vector2 goalPosition)
@@ -275,14 +239,9 @@ public sealed class LevelManager : MonoBehaviour
             return;
         }
 
-        _currentGoal = Instantiate(_goalPrefab, new Vector3(goalPosition.x, goalPosition.y, 0f), Quaternion.identity);
+        _currentGoal = Instantiate(_goalPrefab, new(goalPosition.x, goalPosition.y, 0f), Quaternion.identity);
         _spawnedObjects.Add(_currentGoal);
     }
-
-    /// <summary>
-    /// Publishes the initial OnOff state for every unique colour found in the switch list.
-    /// This ensures blocks and portals reach their correct visual state on spawn.
-    /// </summary>
     private void PublishInitialSwitchStates(List<SwitchData> switches)
     {
         // Use the last-encountered state per colour (matches level designer intent).
@@ -294,8 +253,5 @@ public sealed class LevelManager : MonoBehaviour
             GameEventBus.Publish(new OnOffStateChanged(kvp.Key, kvp.Value));
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
-
-    private static Vector3 ToWorld(Vector2Int gridPos) =>
-        new(gridPos.x, gridPos.y, 0f);
+    private static Vector3 ToWorld(Vector2Int gridPos) => new(gridPos.x, gridPos.y, 0f);
 }

@@ -5,22 +5,11 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 /// <summary>
-/// Editor window that bidirectionally synchronises a full scene layout with a
-/// <see cref="LevelData"/> asset.
-///
-/// <list type="bullet">
-///   <item><b>Extract</b> — reads the scene (Tilemap, Blocks, Switches, Portals, Player,
-///   Goal) and writes everything into a LevelData asset.</item>
-///   <item><b>Inject</b> — reads a LevelData asset and rebuilds the scene layout,
-///   replacing all existing objects.</item>
-/// </list>
-///
-/// Open via <b>Tools → Level Editor → Scene Extractor</b>.
+/// This code is just to help me in the editor and is not essential to the functioning of the game, so it's wrapped in a UNITY_EDITOR check to avoid including it in builds.
+/// I'm not the autor of this code.
 /// </summary>
 public sealed class SceneExtractor : EditorWindow
 {
-    // ── Window state ──────────────────────────────────────────────────────────
-
     private LevelData _targetLevelData;
     private TileBase _tileToUse;
 
@@ -37,13 +26,8 @@ public sealed class SceneExtractor : EditorWindow
 
     private Vector2 _scrollPosition;
 
-    // ── Menu item ─────────────────────────────────────────────────────────────
-
     [MenuItem("Tools/Level Editor/Scene Extractor")]
     public static void ShowWindow() => GetWindow<SceneExtractor>("Scene Extractor");
-
-    // ── GUI entry point ───────────────────────────────────────────────────────
-
     private void OnGUI()
     {
         GUILayout.Label("Scene  ↔  LevelData", EditorStyles.boldLabel);
@@ -70,9 +54,6 @@ public sealed class SceneExtractor : EditorWindow
 
         EditorGUILayout.EndHorizontal();
     }
-
-    // ── Extract mode ──────────────────────────────────────────────────────────
-
     private void DrawExtractMode()
     {
         EditorGUILayout.HelpBox(
@@ -461,7 +442,6 @@ public sealed class SceneExtractor : EditorWindow
 
         var spawned = new Dictionary<Vector2Int, OnOffPortal>();
 
-        // First pass: instantiate.
         foreach (var data in _targetLevelData.portals)
         {
             var obj = (GameObject)PrefabUtility.InstantiatePrefab(manager.PortalPrefab);
@@ -475,7 +455,6 @@ public sealed class SceneExtractor : EditorWindow
             }
         }
 
-        // Second pass: link pairs.
         foreach (var data in _targetLevelData.portals)
         {
             if (spawned.TryGetValue(data.position, out var portal) &&
@@ -515,8 +494,6 @@ public sealed class SceneExtractor : EditorWindow
         }
     }
 
-    // ── Clear helpers ─────────────────────────────────────────────────────────
-
     private void ClearAllSceneObjects()
     {
         _tilemap?.ClearAllTiles();
@@ -538,8 +515,6 @@ public sealed class SceneExtractor : EditorWindow
         while (container.childCount > 0)
             DestroyImmediate(container.GetChild(0).gameObject);
     }
-
-    // ── Auto-find helpers ─────────────────────────────────────────────────────
 
     private void AutoFindSceneObjects()
     {
@@ -581,9 +556,6 @@ public sealed class SceneExtractor : EditorWindow
 
         Repaint();
     }
-
-    // ── Utility ───────────────────────────────────────────────────────────────
-
     private void CreateNewLevelData()
     {
         EnsureFolder("Assets/Resources");
@@ -641,9 +613,6 @@ public sealed class SceneExtractor : EditorWindow
         var scene = UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene();
         UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
     }
-
-    // ── ObjectField wrappers ──────────────────────────────────────────────────
-
     private static Tilemap TilemapField(string label, Tilemap value) =>
         (Tilemap)EditorGUILayout.ObjectField(label, value, typeof(Tilemap), allowSceneObjects: true);
 

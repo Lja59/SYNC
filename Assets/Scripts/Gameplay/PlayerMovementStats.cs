@@ -1,20 +1,11 @@
 using UnityEngine;
 
-/// <summary>
-/// Tuning parameters for <see cref="PlayerMovement"/>.
-/// Stored as a ScriptableObject asset so values can be tweaked without recompiling
-/// and shared across multiple player prefab variants.
-/// </summary>
 [CreateAssetMenu(fileName = "PlayerMovementData", menuName = "Game/Player Movement Data")]
 public class PlayerMovementData : ScriptableObject
 {
-    // ── Ground detection ──────────────────────────────────────────────────────
-
     [Header("Ground Detection")]
     [Tooltip("Physics layers that count as solid ground.")]
     public LayerMask GroundLayer;
-
-    // ── Horizontal movement ───────────────────────────────────────────────────
 
     [Header("Horizontal Movement")]
     [Tooltip("Maximum horizontal speed in units/s.")]
@@ -33,8 +24,6 @@ public class PlayerMovementData : ScriptableObject
     [Range(0f, 0.3f)]
     public float InputDeadZone = 0.1f;
 
-    // ── Jump ──────────────────────────────────────────────────────────────────
-
     [Header("Jump")]
     [Tooltip("Vertical impulse applied at jump start. Increase to jump higher.")]
     [Range(5f, 30f)]
@@ -47,8 +36,6 @@ public class PlayerMovementData : ScriptableObject
     [Tooltip("Seconds a jump input is buffered before the player lands.")]
     [Range(0f, 0.3f)]
     public float JumpBufferTime = 0.1f;
-
-    // ── Gravity ───────────────────────────────────────────────────────────────
 
     [Header("Gravity")]
     [Tooltip("Downward acceleration applied each second while airborne.")]
@@ -67,11 +54,5 @@ public class PlayerMovementData : ScriptableObject
     [Range(-5f, 0f)]
     public float GroundingForce = -1f;
 
-    // ── Derived values (read-only) ────────────────────────────────────────────
-
-    /// <summary>
-    /// Approximate peak jump height in world units.
-    /// Derived from kinematics: h = v² / (2·g).
-    /// </summary>
     public float ApproximateJumpHeight => JumpForce * JumpForce / (2f * Gravity);
 }

@@ -1,10 +1,5 @@
 ﻿using UnityEngine;
 
-/// <summary>
-/// A portal that teleports the player to a linked partner portal.
-/// Both portals must share the same <see cref="OnOffColor"/>; they activate and deactivate
-/// together in response to the matching <see cref="OnOffStateChanged"/> event.
-/// </summary>
 [RequireComponent(typeof(Collider2D))]
 public sealed class OnOffPortal : MonoBehaviour
 {
@@ -42,8 +37,6 @@ public sealed class OnOffPortal : MonoBehaviour
     public bool CanTeleport => _canTeleport && _isActiveBySwitch;
     public OnOffColor Color => _color;
     public OnOffPortal LinkedPortal => _linkedPortal;
-
-    /// <summary>Assigns the partner portal at runtime (called by <see cref="LevelManager"/>).</summary>
     public void SetLinkedPortal(OnOffPortal portal) => _linkedPortal = portal;
 
     private void Awake()
@@ -72,8 +65,6 @@ public sealed class OnOffPortal : MonoBehaviour
         if (_cooldownTimer <= 0f)
             _canTeleport = true;
     }
-
-    /// <summary>Configures this portal from serialised level data.</summary>
     public void Initialize(PortalData data)
     {
         _color = data.color;
@@ -123,7 +114,6 @@ public sealed class OnOffPortal : MonoBehaviour
 
         _audioSource?.Play();
 
-        // Share cooldown with the linked portal so the player cannot immediately teleport back.
         _canTeleport = false;
         _cooldownTimer = _cooldownDuration;
 

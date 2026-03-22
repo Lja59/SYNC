@@ -2,22 +2,16 @@
 using UnityEngine;
 
 /// <summary>
-/// Immutable snapshot of everything needed to reconstruct a level at runtime.
-/// Serialised as a Unity <see cref="ScriptableObject"/> asset so it can be referenced
-/// in the Inspector and loaded via <c>Resources.Load</c>.
+/// ScriptableObject that stores all data for a single level.
 /// </summary>
 [CreateAssetMenu(fileName = "Level_New", menuName = "Game/Level Data")]
 public class LevelData : ScriptableObject
 {
-    // ── Identity ──────────────────────────────────────────────────────────────
-
     [Header("Level Info")]
     public string levelName = "New Level";
     public int levelNumber = 1;
     [TextArea(3, 5)]
     public string description = "";
-
-    // ── Metadata ──────────────────────────────────────────────────────────────
 
     [Header("Metadata")]
     public Sprite levelThumbnail;
@@ -25,27 +19,18 @@ public class LevelData : ScriptableObject
     public float parTime = 60f;
     public DifficultyLevel difficulty = DifficultyLevel.Easy;
 
-    // ── Core positions ────────────────────────────────────────────────────────
-
     [Header("Player Spawn")]
     public Vector2 playerSpawnPosition = Vector2.zero;
-
     [Header("Level Goal")]
-    public Vector2 goalPosition = new Vector2(20f, 0f);
-
-    // ── Tilemap ───────────────────────────────────────────────────────────────
+    public Vector2 goalPosition = new(20f, 0f);
 
     [Header("Tilemap Data")]
     public TilemapData tilemapData = new TilemapData();
-
-    // ── Objects ───────────────────────────────────────────────────────────────
 
     [Header("Level Objects")]
     public List<BlockData> blocks = new();
     public List<SwitchData> switches = new();
     public List<PortalData> portals = new();
-
-    // ── Bounds ────────────────────────────────────────────────────────────────
 
     [Header("Level Bounds")]
     public Vector2 levelMin = new(-20f, -10f);
@@ -56,12 +41,6 @@ public class LevelData : ScriptableObject
     public Vector2 cameraMin = new(-15f, -5f);
     public Vector2 cameraMax = new(15f, 5f);
 
-    // ── Validation ────────────────────────────────────────────────────────────
-
-    /// <summary>
-    /// Validates that the level data is internally consistent.
-    /// Returns <c>true</c> when valid; otherwise populates <paramref name="errorMessage"/>.
-    /// </summary>
     public bool Validate(out string errorMessage)
     {
         errorMessage = string.Empty;
@@ -87,7 +66,6 @@ public class LevelData : ScriptableObject
         if (tilemapData.TileCount == 0)
             Debug.LogWarning($"[LevelData] '{levelName}' has no tiles — the player will fall through the void.");
 
-        // Portals must reference existing positions and have no duplicate positions.
         var portalPositionSet = new HashSet<Vector2Int>();
         foreach (var portal in portals)
         {
@@ -108,7 +86,6 @@ public class LevelData : ScriptableObject
             }
         }
 
-        // Warn (don't fail) when a switch colour has no matching blocks.
         foreach (var sw in switches)
         {
             bool hasMatchingBlock = false;
@@ -128,26 +105,11 @@ public class LevelData : ScriptableObject
         return true;
     }
 
-    private bool IsWithinBounds(Vector2 position) =>
-        position.x >= levelMin.x && position.x <= levelMax.x &&
-        position.y >= levelMin.y && position.y <= levelMax.y;
+    private bool IsWithinBounds(Vector2 position) => position.x >= levelMin.x && position.x <= levelMax.x && position.y >= levelMin.y && position.y <= levelMax.y;
 
-    // ── Statistics ────────────────────────────────────────────────────────────
-
-    /// <summary>Returns the total number of placed objects, including tiles.</summary>
-    public int GetTotalObjectCount() =>
-        blocks.Count + switches.Count + portals.Count + tilemapData.TileCount;
-
-    /// <summary>Returns a human-readable statistics string for debugging.</summary>
-    public string GetLevelStats() =>
-        $"Level {levelNumber}: {levelName}\n" +
-        $"Tiles: {tilemapData.TileCount} | Blocks: {blocks.Count} | " +
-        $"Switches: {switches.Count} | Portals: {portals.Count}\n" +
-        $"Difficulty: {difficulty} | Par: {parTime}s";
+    public int GetTotalObjectCount() => blocks.Count + switches.Count + portals.Count + tilemapData.TileCount;
+    public string GetLevelStats() => $"Level {levelNumber}: {levelName}\nTiles: {tilemapData.TileCount} | Blocks: {blocks.Count} | Switches: {switches.Count} | Portals: {portals.Count}\nDifficulty: {difficulty} | Par: {parTime}s";
 }
-
-// ── Enumerations ──────────────────────────────────────────────────────────────
-
 public enum DifficultyLevel
 {
     Tutorial,
@@ -156,35 +118,20 @@ public enum DifficultyLevel
     Hard,
     Expert
 }
-
-// ── Data transfer objects (serialisable) ─────────────────────────────────────
-
-/// <summary>Stores the grid positions of every ground tile in a level.</summary>
 [System.Serializable]
 public class TilemapData
 {
-    [SerializeField]
-    private List<Vector2Int> _tilePositions = new();
-
-    /// <summary>Read-only view of all tile positions.</summary>
+    [SerializeField] private List<Vector2Int> _tilePositions = new();
     public IReadOnlyList<Vector2Int> TilePositions => _tilePositions;
-
-    /// <summary>Number of tiles currently stored.</summary>
     public int TileCount => _tilePositions.Count;
 
     public void Clear() => _tilePositions.Clear();
-
-    /// <summary>Adds a tile at <paramref name="position"/> if it is not already present.</summary>
     public void AddTile(Vector2Int position)
     {
         if (!_tilePositions.Contains(position))
             _tilePositions.Add(position);
     }
-
-    /// <summary>Removes the tile at <paramref name="position"/> if it exists.</summary>
     public void RemoveTile(Vector2Int position) => _tilePositions.Remove(position);
-
-    /// <summary>Returns whether a tile exists at <paramref name="position"/>.</summary>
     public bool HasTileAt(Vector2Int position) => _tilePositions.Contains(position);
 }
 
@@ -211,4 +158,11 @@ public class PortalData
     public Vector2Int linkedPosition;
     public OnOffColor color;
     public bool activeWhenOn;
+}
+public enum OnOffColor
+{
+    Red,
+    Blue,
+    Green,
+    Purple
 }

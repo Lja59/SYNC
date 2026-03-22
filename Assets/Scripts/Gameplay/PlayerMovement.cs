@@ -1,16 +1,9 @@
 ﻿using System;
 using UnityEngine;
 
-/// <summary>
-/// Platformer movement controller: horizontal sliding, fixed-height jump, coyote time,
-/// jump buffering, and custom gravity.
-/// Listens to <see cref="GameEventBus"/> for enable/disable and teleport events.
-/// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 public sealed class PlayerMovement : MonoBehaviour
 {
-    // ── Inspector ─────────────────────────────────────────────────────────────
-
     [Header("Configuration")]
     [SerializeField] private PlayerMovementData _data;
 
@@ -18,19 +11,9 @@ public sealed class PlayerMovement : MonoBehaviour
     [SerializeField] private BoxCollider2D _bodyCollider;
     [SerializeField] private BoxCollider2D _feetCollider;
 
-    // ── Events ────────────────────────────────────────────────────────────────
-
-    /// <summary>Fired whenever the grounded state changes.</summary>
     public event Action<bool> GroundedChanged;
-
-    /// <summary>Fired on the frame a jump is executed.</summary>
     public event Action Jumped;
-
-    // ── Public API ────────────────────────────────────────────────────────────
-
     public bool IsGrounded => _isGrounded;
-
-    // ── Private state ─────────────────────────────────────────────────────────
 
     private Rigidbody2D _rb;
     private float _velocityX;
@@ -39,8 +22,6 @@ public sealed class PlayerMovement : MonoBehaviour
 
     private float _lastGroundedTime;
     private float _lastJumpPressedTime;
-
-    // ── Unity lifecycle ───────────────────────────────────────────────────────
 
     private void Awake()
     {
@@ -64,7 +45,6 @@ public sealed class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        // Record the jump press time immediately so the buffer is as accurate as possible.
         if (_movementEnabled && InputManager.JumpWasPressed)
             _lastJumpPressedTime = Time.time;
     }
@@ -80,30 +60,23 @@ public sealed class PlayerMovement : MonoBehaviour
         ApplyGravity();
     }
 
-    // ── Event handlers ────────────────────────────────────────────────────────
-
     private void OnMovementEnabled(OnEnabledPlayerMovement _)
     {
         _movementEnabled = true;
     }
-
     private void OnMovementDisabled(OnDisabledPlayerMovement _)
     {
         _movementEnabled = false;
         _rb.linearVelocity = Vector2.zero;
         _velocityX = 0f;
     }
-
     private void OnEnterPortal(OnEnterPortal evt)
     {
         transform.position = evt.Destination;
         _rb.linearVelocity = Vector2.zero;
         _velocityX = 0f;
-        _lastJumpPressedTime = -1f; // Cancel any buffered jump after teleporting.
+        _lastJumpPressedTime = -1f;
     }
-
-    // ── Ground check ──────────────────────────────────────────────────────────
-
     private void CheckGround()
     {
         bool wasGrounded = _isGrounded;
@@ -112,15 +85,11 @@ public sealed class PlayerMovement : MonoBehaviour
         if (_isGrounded != wasGrounded)
             GroundedChanged?.Invoke(_isGrounded);
     }
-
     private void UpdateCoyoteTimer()
     {
         if (_isGrounded)
             _lastGroundedTime = Time.time;
     }
-
-    // ── Movement ──────────────────────────────────────────────────────────────
-
     private void ApplyHorizontalMovement()
     {
         float inputX = InputManager.Movement.x;
@@ -129,11 +98,11 @@ public sealed class PlayerMovement : MonoBehaviour
             inputX = 0f;
 
         float targetVelocityX = inputX * _data.MaxSpeed;
-        float delta = (inputX != 0f ? _data.Acceleration : _data.Deceleration) * Time.fixedDeltaTime;
+        float delta = (inputX != 0f ? _data.Acceleration : _data.Deceleration)
+            * Time.fixedDeltaTime;
 
         _velocityX = Mathf.MoveTowards(_velocityX, targetVelocityX, delta);
     }
-
     private void TryJump()
     {
         bool withinCoyoteWindow = Time.time - _lastGroundedTime <= _data.CoyoteTime;
@@ -143,31 +112,24 @@ public sealed class PlayerMovement : MonoBehaviour
         if (jumpBuffered && canJump)
             ExecuteJump();
     }
-
     private void ExecuteJump()
     {
         var velocity = _rb.linearVelocity;
         velocity.y = _data.JumpForce;
         _rb.linearVelocity = velocity;
 
-        _lastJumpPressedTime = -1f; // Consume the buffered input.
+        _lastJumpPressedTime = -1f;
         Jumped?.Invoke();
     }
-
     private void ApplyGravity()
     {
         var velocity = _rb.linearVelocity;
 
         if (_isGrounded && velocity.y <= 0f)
-        {
             velocity.y = _data.GroundingForce;
-        }
         else
         {
-            float gravityThisFrame = velocity.y < 0f
-                ? _data.Gravity * _data.FallGravityMultiplier
-                : _data.Gravity;
-
+            float gravityThisFrame = velocity.y < 0f ? _data.Gravity * _data.FallGravityMultiplier : _data.Gravity;
             velocity.y -= gravityThisFrame * Time.fixedDeltaTime;
             velocity.y = Mathf.Max(velocity.y, -_data.MaxFallSpeed);
         }
@@ -175,12 +137,6 @@ public sealed class PlayerMovement : MonoBehaviour
         velocity.x = _velocityX;
         _rb.linearVelocity = velocity;
     }
-
-    // ── Public utilities ──────────────────────────────────────────────────────
-
-    /// <summary>
-    /// Applies an instant vertical impulse — useful for jump pads or bounce surfaces.
-    /// </summary>
     public void ForceJump(float force)
     {
         var velocity = _rb.linearVelocity;
@@ -188,8 +144,6 @@ public sealed class PlayerMovement : MonoBehaviour
         _rb.linearVelocity = velocity;
         Jumped?.Invoke();
     }
-
-    // ── Editor ────────────────────────────────────────────────────────────────
 
 #if UNITY_EDITOR
     private void OnValidate()

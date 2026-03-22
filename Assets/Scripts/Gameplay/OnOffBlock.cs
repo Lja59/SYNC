@@ -1,9 +1,5 @@
 ﻿using UnityEngine;
 
-/// <summary>
-/// A solid block that activates or deactivates in response to an <see cref="OnOffStateChanged"/>
-/// event matching its configured colour.
-/// </summary>
 [RequireComponent(typeof(Collider2D))]
 public sealed class OnOffBlock : MonoBehaviour
 {
@@ -33,16 +29,11 @@ public sealed class OnOffBlock : MonoBehaviour
     {
         GameEventBus.Unsubscribe<OnOffStateChanged>(OnStateChanged);
     }
-    /// <summary>
-    /// Configures this block from serialised level data.
-    /// Safe to call at any point after <c>Awake</c> has run.
-    /// </summary>
     public void Initialize(BlockData data)
     {
         _color = data.color;
         _activeWhenOn = data.activeWhenOn;
 
-        // Ensure the collider reference is valid if Initialize is called before Awake.
         if (_collider == null)
             _collider = GetComponent<Collider2D>();
 
@@ -99,7 +90,6 @@ public sealed class OnOffBlock : MonoBehaviour
 
         if (!_activeWhenOn)
         {
-            // Draw an X to indicate "active when OFF".
             var p = transform.position;
             Gizmos.DrawLine(p + new Vector3(-0.2f, -0.2f), p + new Vector3(0.2f, 0.2f));
             Gizmos.DrawLine(p + new Vector3(-0.2f, 0.2f), p + new Vector3(0.2f, -0.2f));

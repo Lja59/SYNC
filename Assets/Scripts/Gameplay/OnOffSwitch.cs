@@ -1,10 +1,5 @@
 ﻿using UnityEngine;
 
-/// <summary>
-/// A trigger the player walks into to toggle all blocks and portals of a matching colour.
-/// The switch fires an <see cref="OnOffStateChanged"/> event on the <see cref="GameEventBus"/>;
-/// it also listens for that same event so multiple switches sharing a colour stay in sync.
-/// </summary>
 public sealed class OnOffSwitch : MonoBehaviour
 {
     [Header("Configuration")]
@@ -53,7 +48,6 @@ public sealed class OnOffSwitch : MonoBehaviour
 
     private void Start()
     {
-        // Broadcast initial state so blocks/portals initialise correctly.
         GameEventBus.Publish(new OnOffStateChanged(_color, _isActive));
     }
 
@@ -70,8 +64,6 @@ public sealed class OnOffSwitch : MonoBehaviour
         if (_cooldownTimer <= 0f)
             _onCooldown = false;
     }
-
-    /// <summary>Configures this switch from serialised level data.</summary>
     public void Initialize(SwitchData data)
     {
         _color = data.color;
@@ -84,9 +76,6 @@ public sealed class OnOffSwitch : MonoBehaviour
         if (_onCooldown) return;
         if (!other.CompareTag("Player")) return;
 
-        // Determine the new state to broadcast.
-        // If startActive == true  → switch starts ON, player press makes it OFF, etc.
-        // We publish the *inverse* of the current global state for this colour.
         bool nextState = _startActive ? !_isActive : _isActive;
         GameEventBus.Publish(new OnOffStateChanged(_color, nextState));
     }
