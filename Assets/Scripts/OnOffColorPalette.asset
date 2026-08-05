@@ -12,24 +12,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 405ec8faf1a05a646bb7ab4adf390133, type: 3}
   m_Name: OnOffColorPalette
   m_EditorClassIdentifier: Assembly-CSharp::OnOffColorPalette
-  _colors:
-  - ColorName: 0
-    ColorOn1: {r: 1, g: 0.41960785, b: 0.41960785, a: 1}
-    ColorOn2: {r: 0.9019608, g: 0.23137255, b: 0.23137255, a: 1}
-    ColorOff1: {r: 0.47843137, g: 0.22745098, b: 0.22745098, a: 1}
-    ColorOff2: {r: 0.30980393, g: 0.14117648, b: 0.14117648, a: 1}
-  - ColorName: 1
-    ColorOn1: {r: 0.41960785, g: 0.7137255, b: 1, a: 1}
-    ColorOn2: {r: 0.23137255, g: 0.5254902, b: 0.9019608, a: 1}
-    ColorOff1: {r: 0.22745098, g: 0.3372549, b: 0.47843137, a: 1}
-    ColorOff2: {r: 0.14117648, g: 0.21960784, b: 0.30980393, a: 1}
-  - ColorName: 2
-    ColorOn1: {r: 0.41960785, g: 1, b: 0.6117647, a: 1}
-    ColorOn2: {r: 0.23137255, g: 0.9019608, b: 0.47058824, a: 1}
-    ColorOff1: {r: 0.22745098, g: 0.47843137, b: 0.34117648, a: 1}
-    ColorOff2: {r: 0.14117648, g: 0.30980393, b: 0.22745098, a: 1}
-  - ColorName: 3
-    ColorOn1: {r: 0.827451, g: 0.60784316, b: 1, a: 1}
-    ColorOn2: {r: 0.60784316, g: 0.36078432, b: 0.9019608, a: 1}
-    ColorOff1: {r: 0.36078432, g: 0.22745098, b: 0.47843137, a: 1}
-    ColorOff2: {r: 0.22745098, g: 0.14117648, b: 0.30980393, a: 1}
+  _spriteData:
+  - ObjectType: 2
+    ColorName: 0
+    SpriteOn: {fileID: 21300000, guid: 1c397affcbdf5124daa9e0148dc63a49, type: 3}
+    SpriteOff: {fileID: 21300000, guid: 984224bb5550910418334f59cb8e1a19, type: 3}
+  - ObjectType: 2
+    ColorName: 1
+    SpriteOn: {fileID: 21300000, guid: 7ef9c84301ef6c44b92e5d56dc43b1bd, type: 3}
+    SpriteOff: {fileID: 21300000, guid: 96e413188be7843429b703bd79675f4c, type: 3}
+  - ObjectType: 2
+    ColorName: 2
+    SpriteOn: {fileID: 21300000, guid: 6751ced080a38704183ff34e3843e6ca, type: 3}
+    SpriteOff: {fileID: 21300000, guid: 01da9b5a0d4a6b54a826af059d57a223, type: 3}
+  - ObjectType: 2
+    ColorName: 3
+    SpriteOn: {fileID: 21300000, guid: ee44419c8e6570041bf8529406eed3d7, type: 3}
+    SpriteOff: {fileID: 21300000, guid: e783b832807bccf498f41c0a9aee7b2f, type: 3}
+  - ObjectType: 3
+    ColorName: 0
+    SpriteOn: {fileID: 21300000, guid: 755219c376d62b84196dc8d9f6562f5c, type: 3}
+    SpriteOff: {fileID: 21300000, guid: 059e4b3cff5a460468fd1997eaf835da, type: 3}
+  - ObjectType: 3
+    ColorName: 1
+    SpriteOn: {fileID: 21300000, guid: 3c4a96a2273f32546aaaaac88515c154, type: 3}
+    SpriteOff: {fileID: 21300000, guid: 037d44f71a99fcb48a6f48c643bd902c, type: 3}
+  - ObjectType: 3
+    ColorName: 2
+    SpriteOn: {fileID: 21300000, guid: f59cc747c317d034ea27cd4bc7587713, type: 3}
+    SpriteOff: {fileID: 21300000, guid: b312a4933fbf7724b89d6916bd3a35cb, type: 3}
+  - ObjectType: 3
+    ColorName: 3
+    SpriteOn: {fileID: 21300000, guid: cba8f1b77a16bab40906f8c9ebaf6e11, type: 3}
+    SpriteOff: {fileID: 21300000, guid: 4827647c203238544a750f6c2c749381, type: 3}
+  - ObjectType: 4
+    ColorName: 0
+    SpriteOn: {fileID: 21300000, guid: 71e14d6ca069d5b4b8d619441e80585c, type: 3}
+    SpriteOff: {fileID: 21300000, guid: 46132bbd12defd54b832b56cbe5d040f, type: 3}
+  - ObjectType: 4
+    ColorName: 1
+    SpriteOn: {fileID: 21300000, guid: 8b970fb5aaaaf1148a5225de33cc0d8a, type: 3}
+    SpriteOff: {fileID: 21300000, guid: a119e69c32bd7df4f874493febc29fa9, type: 3}
+  - ObjectType: 4
+    ColorName: 2
+    SpriteOn: {fileID: 21300000, guid: 5e6146b605d8eff4290dd4fe94e4c47b, type: 3}
+    SpriteOff: {fileID: 21300000, guid: eba92887306c63048ab63858266effca, type: 3}
+  - ObjectType: 4
+    ColorName: 3
+    SpriteOn: {fileID: 21300000, guid: a87beae38322d7540a8544ba82721ebf, type: 3}
+    SpriteOff: {fileID: 21300000, guid: c9897cf324dfd184da15a8e98e79a3a3, type: 3}

@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+
+    <Style src="../../Theme.uss"/>
+    <Style src="LevelPlay.uss"/>
+
+    <ui:VisualElement class="level-play">
+
+        <ui:Button
+            name="LevelSettings"
+            class="settings-button"/>
+
+    </ui:VisualElement>
+
+</ui:UXML>

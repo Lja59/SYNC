@@ -1,0 +1,71 @@
+.level-card
+{
+    width: 960px;
+    height: 575px;
+
+    justify-content: flex-end;
+    margin: 10px;
+
+    background-color: var(--color-surface-dark);
+    background-size: cover;
+    background-position: center;
+
+    border-width: 4px;
+    border-color: var(--color-border-dark);
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    transition-property: scale, border-color;
+    transition-duration: 150ms;
+}
+
+.level-card:hover
+{
+    scale: 1.03 1.03;
+    border-color: var(--color-border-dark-hover);
+}
+
+.level-card--pressed
+{
+    scale: 0.98 0.98;
+    border-color: var(--color-border-dark-hover);
+}
+
+.level-card-footer
+{
+    flex-direction: row;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding-left: 15px;
+    padding-right: 15px;
+
+    height: 45px;
+
+    background-color: var(--color-surface-dark);
+    background-size: cover;
+    background-position: center;
+
+    border-width: 2px;
+    border-color: var(--color-border-dark);
+    border-radius: 10px;
+}
+
+.level-card-title
+{
+    font-size: 30px;
+    color: var(--color-text-dark);
+
+    flex-grow: 1;
+}
+
+.level-card-complete
+{
+    font-size: 20px;
+
+    color: #00D1C7;
+
+    -unity-font-style: bold;
+}

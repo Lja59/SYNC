@@ -1,0 +1,102 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+
+    <Style src="../../Theme.uss"/>
+    <Style src="Settings.uss"/>
+
+    <ui:VisualElement class="settings screen-background">
+
+        <ui:Button
+            name="Back"
+            text="Back"
+            class="settings-back button-primary-dark font-main"/>
+
+        <ui:Label
+            name="Title"
+            text="Settings"
+            class="settings-title screen-title font-main"/>
+
+
+        <ui:VisualElement class="settings-action">
+
+            <!-- MASTER -->
+
+            <ui:VisualElement class="settings-volume-row">
+
+                <ui:Label
+                    text="Master Volume"
+                    class="settings-label font-main"/>
+
+                <ui:Label
+                    name="MasterValue"
+                    class="settings-value font-main"/>
+
+            </ui:VisualElement>
+
+
+            <ui:Slider
+                name="MasterSlider"
+                class="settings-slider"/>
+
+            <!-- MUSIC -->
+
+            <ui:VisualElement class="settings-volume-row">
+
+                <ui:Label
+                    text="Music Volume"
+                    class="settings-label font-main"/>
+
+                <ui:Label
+                    name="MusicValue"
+                    class="settings-value font-main"/>
+
+            </ui:VisualElement>
+
+
+            <ui:Slider
+                name="MusicSlider"
+                class="settings-slider"/>
+
+            <!-- UI -->
+
+            <ui:VisualElement class="settings-volume-row">
+
+                <ui:Label
+                    text="UI Volume"
+                    class="settings-label font-main"/>
+
+                <ui:Label
+                    name="UIValue"
+                    class="settings-value font-main"/>
+
+            </ui:VisualElement>
+
+
+            <ui:Slider
+                name="UISlider"
+                class="settings-slider"/>
+
+            <!-- SFX -->
+
+            <ui:VisualElement class="settings-volume-row">
+
+                <ui:Label
+                    text="SFX Volume"
+                    class="settings-label font-main"/>
+
+                <ui:Label
+                    name="SFXValue"
+                    class="settings-value font-main"/>
+
+            </ui:VisualElement>
+
+
+            <ui:Slider
+                name="SFXSlider"
+                class="settings-slider"/>
+
+
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+
+</ui:UXML>

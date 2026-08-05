@@ -1,0 +1,292 @@
+.level-settings
+{
+    flex-direction: column;
+}
+
+.level-settings-back
+{
+    position: absolute;
+
+    top: 30px;
+    left: 30px;
+
+    width: 150px;
+    height: 60px;
+
+    font-size: 25px;
+}
+
+.level-settings-title
+{
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+.level-settings-body
+{
+    width: 75%;
+    flex-grow: 1;
+
+    flex-direction: row;
+
+    padding: 30px;
+
+    background-color: var(--color-background-transparent);
+
+    border-width: 4px;
+    border-color: var(--color-border-dark);
+    border-radius: 20px;
+
+    opacity: 0;
+    translate: 0 50px;
+
+    transition-property: opacity, translate;
+    transition-duration: 500ms;
+}
+
+
+/* ========================= */
+/* LEFT COLUMN */
+/* ========================= */
+
+.level-left
+{
+    width: 640px;
+
+    flex-direction: column;
+
+    margin-right: 40px;
+}
+
+.level-thumbnail
+{
+    width: 640px;
+    height: 360px;
+    
+    justify-content: flex-end;
+    margin-bottom: 20px;
+
+    background-color: var(--color-background);
+    background-size: cover;
+    background-position: center;
+
+    border-width: 4px;
+    border-color: var(--color-border-dark);
+    border-radius: 20px;
+}
+
+
+.level-size-text
+{
+    margin-bottom: 10px;
+
+    font-size: 28px;
+
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+
+    color: var(--color-title);
+}
+
+
+.level-size-panel
+{
+    flex-direction: row;
+}
+
+
+.level-size-panel > Button
+{
+    flex-grow: 1;
+
+    height: 55px;
+
+    margin-left: 5px;
+    margin-right: 5px;
+
+    font-size: 24px;
+}
+
+/* ========================= */
+/* CUSTOM SIZE */
+/* ========================= */
+
+.custom-size-panel
+{
+    display: none;
+
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-end;
+
+    margin-top: 20px;
+}
+
+.custom-size-field
+{
+    width: 170px;
+
+    margin-left: 10px;
+    margin-right: 10px;
+
+    flex-direction: column;
+}
+
+.custom-size-field .unity-label
+{
+    margin-bottom: 8px;
+
+    font-size: 22px;
+
+    -unity-font-style: bold;
+
+    color: var(--color-title);
+}
+
+.custom-size-field .unity-base-field__input
+{
+    height: 50px;
+
+    background-color: var(--color-surface-dark);
+
+    border-width: 3px;
+    border-color: var(--color-border-dark);
+    border-radius: 15px;
+
+    transition-property: border-color;
+    transition-duration: 150ms;
+}
+
+.custom-size-field .unity-base-field__input:hover
+{
+    border-color: var(--color-border-dark-hover);
+}
+
+.custom-size-field .unity-text-element
+{
+    font-size: 28px;
+    color: var(--color-text-dark);
+}
+
+/* ========================= */
+/* RIGHT COLUMN */
+/* ========================= */
+
+.level-info
+{
+    flex-grow: 1;
+
+    flex-direction: column;
+}
+
+
+.level-info > *
+{
+    width: 100%;
+}
+
+
+.level-name,
+.level-description
+{
+    flex-direction: column;
+}
+
+
+.level-name
+{
+    margin-bottom: 20px;
+}
+
+
+.level-description
+{
+    flex-grow: 1;
+
+    margin-bottom: 20px;
+}
+
+
+/* Labels */
+
+.level-name .unity-label,
+.level-description .unity-label
+{
+    margin-bottom: 8px;
+
+    font-size: 26px;
+
+    -unity-font-style: bold;
+
+    color: var(--color-title);
+}
+
+
+/* Input box */
+
+.level-name .unity-base-field__input,
+.level-description .unity-base-field__input
+{
+    width: 100%;
+    flex-grow: 1;
+
+    background-color: var(--color-surface-dark);
+
+    border-width: 3px;
+    border-color: var(--color-border-dark);
+    border-radius: 20px;
+
+    transition-property: border-color, background-color;
+    transition-duration: 150ms;
+}
+
+
+.level-name .unity-base-field__input:hover,
+.level-description .unity-base-field__input:hover
+{
+    border-color: var(--color-border-dark-hover);
+}
+
+
+/* Texte écrit par le joueur */
+
+.level-name .unity-text-element
+{
+    font-size: 35px;
+    color: var(--color-text-dark);
+}
+
+
+.level-description .unity-text-element
+{
+    font-size: 30px;
+    color: var(--color-text-dark);
+}
+
+
+
+/* ========================= */
+/* ACTIONS */
+/* ========================= */
+
+.level-actions
+{
+    flex-direction: row;
+
+    justify-content: center;
+
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+
+.level-actions > Button
+{
+    width: 200px;
+    height: 70px;
+
+    margin-left: 10px;
+    margin-right: 10px;
+
+    font-size: 28px;
+}

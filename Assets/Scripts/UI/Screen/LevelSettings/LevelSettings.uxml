@@ -1,0 +1,120 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+
+    <Style src="../../Theme.uss"/>
+    <Style src="LevelSettings.uss"/>
+
+    <ui:VisualElement class="level-settings screen-background">
+
+        <ui:Button
+            name="Back"
+            text="Back"
+            class="level-settings-back button-primary-dark font-main"/>
+
+        <ui:Label
+            name="Title"
+            text="Level Settings"
+            class="level-settings-title screen-title font-main"/>
+
+        <ui:VisualElement class="level-settings-body">
+
+            <ui:VisualElement class="level-left">
+
+                <ui:VisualElement
+                    name="Thumbnail"
+                    class="level-thumbnail"/>
+
+                <ui:Label
+                    name="SizeText"
+                    text="Select the level size"
+                    class="level-size-text font-main"/>
+
+                <ui:VisualElement
+                    name="SizePanel"
+                    class="level-size-panel">
+
+                    <ui:Button
+                        name="Small"
+                        text="Small"
+                        class="button-primary-dark font-main"/>
+
+                    <ui:Button
+                        name="Medium"
+                        text="Medium"
+                        class="button-primary-dark font-main"/>
+
+                    <ui:Button
+                        name="Large"
+                        text="Large"
+                        class="button-primary-dark font-main"/>
+
+                    <ui:Button
+                        name="Custom"
+                        text="Custom"
+                        class="button-primary-dark font-main"/>
+
+                </ui:VisualElement>
+
+                <ui:VisualElement
+                    name="CustomSizePanel"
+                    class="custom-size-panel">
+
+                    <ui:IntegerField
+                        name="Width"
+                        label="Width"
+                        value=""
+                        class="custom-size-field font-main"/>
+
+                    <ui:IntegerField
+                        name="Height"
+                        label="Height"
+                        value=""
+                        class="custom-size-field font-main"/>
+
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+
+            <ui:VisualElement class="level-info">
+
+                <ui:TextField
+                    name="LevelName"
+                    label="Level Name"
+                    class="level-name font-main"/>
+
+                <ui:TextField
+                    name="LevelDescription"
+                    label="Description"
+                    multiline="true"
+                    class="level-description font-main"/>
+
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <ui:VisualElement class="level-actions">
+
+            <ui:Button
+                name="Play"
+                text="Play"
+                class="button-primary-dark font-main"/>
+
+            <ui:Button
+                name="Edit"
+                text="Edit"
+                class="button-primary-dark font-main"/>
+
+            <ui:Button
+                name="Save"
+                text="Save"
+                class="button-primary-dark font-main"/>
+
+            <ui:Button
+                name="Delete"
+                text="Delete"
+                class="button-primary-dark font-main"/>
+
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+
+</ui:UXML>

@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+
+    <Style src="../../Theme.uss"/>
+    <Style src="LevelCard.uss"/>
+
+    <ui:Button
+        name="Root"
+        class="level-card">
+
+        <ui:VisualElement class="level-card-footer">
+
+            <ui:Label
+                name="LevelName"
+                class="level-card-title font-main"/>
+
+            <ui:Label
+                name="Complete"
+                text="Complete"
+                class="level-card-complete font-main"/>
+
+        </ui:VisualElement>
+
+    </ui:Button>
+
+</ui:UXML>

@@ -1,0 +1,40 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+
+    <Style src="../../Theme.uss"/>
+    <Style src="MainMenu.uss"/>
+
+    <ui:VisualElement class="main-menu screen-background">
+
+        <ui:Label 
+            name="Title"
+            text="Sync" 
+            class="menu-title screen-title font-main"/>
+
+        <ui:VisualElement 
+            class="main-menu-action">
+            
+            <ui:Button 
+                name="CampaignButton" 
+                text="Campaign" 
+                class="menu-button button-primary-dark font-main"/>
+
+            <ui:Button 
+                name="MyLevelsButton" 
+                text="My Levels" 
+                class="menu-button button-primary-dark font-main"/>
+
+            <ui:Button 
+                name="SettingsButton" 
+                text="Settings" 
+                class="menu-button button-primary-dark font-main"/>
+
+            <ui:Button 
+                name="QuitButton" 
+                text="Quit" 
+                class="menu-button button-primary-dark font-main"/>
+
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+
+</ui:UXML>

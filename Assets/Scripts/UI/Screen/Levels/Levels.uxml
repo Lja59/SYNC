@@ -1,0 +1,47 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+
+    <Style src="../../Theme.uss"/>
+    <Style src="Levels.uss"/>
+
+    <ui:VisualElement class="levels screen-background">
+
+        <ui:Button
+            name="Back"
+            text="Back"
+            class="levels-back button-primary-dark font-main"/>
+
+        <ui:Label
+            name="Title"
+            text="Levels"
+            class="levels-title screen-title font-main"/>
+
+        <ui:VisualElement class="levels-body">
+
+            <ui:ScrollView
+                name="LevelsScroll"
+                mode="Horizontal"
+                horizontal-scroller-visibility="Hidden"
+                vertical-scroller-visibility="Hidden"
+                class="levels-scroll">
+
+                <ui:VisualElement
+                    name="LevelsContent"
+                    class="levels-content"/>
+
+            </ui:ScrollView>
+            
+            <ui:Label
+                name="EmptyMessage"
+                text="No levels available"
+                class="levels-empty-message font-main"/>
+
+        </ui:VisualElement>
+
+        <ui:Button
+            name="NewLevel"
+            text="New Level"
+            class="levels-new-level button-primary-dark font-main"/>
+
+    </ui:VisualElement>
+
+</ui:UXML>

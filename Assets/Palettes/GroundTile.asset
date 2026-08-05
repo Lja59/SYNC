@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d1514134bc4fbd41bb739b1b9a49231, type: 3}
   m_Name: GroundTile
   m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.RuleTile
-  m_DefaultSprite: {fileID: -1993332713, guid: 8f0e21a01bba03b49ae9d10ad147f604, type: 3}
+  m_DefaultSprite: {fileID: 734963247, guid: 25143af2ae4e195409a9e018b1e61c63, type: 3}
   m_DefaultGameObject: {fileID: 0}
   m_DefaultColliderType: 1
   m_TilingRules:
   - m_Id: 0
     m_Sprites:
-    - {fileID: 6682738439518977790, guid: 8f0e21a01bba03b49ae9d10ad147f604, type: 3}
+    - {fileID: -3878557786174838139, guid: 25143af2ae4e195409a9e018b1e61c63, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
@@ -35,7 +35,7 @@ MonoBehaviour:
     m_RuleTransform: 0
   - m_Id: 1
     m_Sprites:
-    - {fileID: 1323665203, guid: 8f0e21a01bba03b49ae9d10ad147f604, type: 3}
+    - {fileID: -691114128, guid: 25143af2ae4e195409a9e018b1e61c63, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
@@ -52,7 +52,7 @@ MonoBehaviour:
     m_RuleTransform: 1
   - m_Id: 2
     m_Sprites:
-    - {fileID: -712252765, guid: 8f0e21a01bba03b49ae9d10ad147f604, type: 3}
+    - {fileID: -267494644, guid: 25143af2ae4e195409a9e018b1e61c63, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1

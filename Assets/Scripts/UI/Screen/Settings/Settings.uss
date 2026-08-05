@@ -1,0 +1,88 @@
+.settings
+{
+    justify-content: center;
+    align-items: center;
+}
+
+
+.settings-back
+{
+    position: absolute;
+
+    top: 30px;
+    left: 30px;
+
+    width: 150px;
+    height: 60px;
+
+    font-size: 25px;
+}
+
+
+.settings-action
+{
+    width: 700px;
+
+    flex-direction: column;
+
+    padding: 40px;
+
+    background-color: var(--color-background-transparent);
+
+    border-width: 4px;
+    border-color: var(--color-border-dark);
+    border-radius: 20px;
+
+    opacity: 0;
+    translate: 0 50px;
+
+    transition-property: opacity, translate;
+    transition-duration: 350ms;
+    transition-timing-function: ease-out;
+}
+
+
+.settings-title
+{
+    margin-bottom: 60px;
+}
+
+
+/* Ligne titre + valeur */
+
+.settings-volume-row
+{
+    flex-direction: row;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 20px;
+}
+
+
+.settings-label
+{
+    font-size: 32px;
+
+    -unity-font-style: bold;
+
+    color: var(--color-title);
+}
+
+
+.settings-value
+{
+    font-size: 28px;
+
+    color: var(--color-text-dark);
+}
+
+
+.settings-slider
+{
+    width: 100%;
+    height: 40px;
+
+    margin-bottom: 20px;
+}
